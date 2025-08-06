@@ -1,0 +1,221 @@
+// facultyDepartmentData.js
+
+export const FACULTIES = [
+  { value: "basic-medical", label: "Faculty of Basic Medical Science" },
+  { value: "basic-clinical", label: "Faculty of Basic Clinical Science" },
+  { value: "clinical", label: "Faculty of Clinical Sciences" },
+  { value: "agriculture", label: "Faculty of Agriculture" },
+  { value: "arts", label: "Faculty of Arts" },
+  {
+    value: "communication",
+    label: "Faculty of Communication and Information Sciences",
+  },
+  { value: "education", label: "Faculty of Education" },
+  { value: "engineering", label: "Faculty of Engineering" },
+  { value: "law", label: "Faculty of Law" },
+  { value: "life-sciences", label: "Faculty of Life Sciences" },
+  { value: "management", label: "Faculty of Management Sciences" },
+  { value: "pharmaceutical", label: "Faculty of Pharmaceutical Sciences" },
+  { value: "physical-sciences", label: "Faculty of Physical Sciences" },
+  { value: "social-sciences", label: "Faculty of Social Sciences" },
+  { value: "veterinary", label: "Faculty of Veterinary Medicine" },
+];
+
+export const DEPARTMENTS = {
+  "basic-medical": [
+    { value: "anatomy", label: "Anatomy" },
+    { value: "physiology", label: "Physiology" },
+    { value: "medical-biochemistry", label: "Medical Biochemistry" },
+  ],
+  "basic-clinical": [
+    { value: "chemical-pathology", label: "Chemical Pathology And Immunology" },
+    { value: "heamatology", label: "Heamatology & Blood Transfusion" },
+    {
+      value: "microbiology-parasitology",
+      label: "Medical Microbiology and Parasitology",
+    },
+    {
+      value: "pharmacology-therapeutics",
+      label: "Pharmacology & Therapeutics",
+    },
+    { value: "physiotherapy", label: "Physiotherapy" },
+    { value: "medical-lab", label: "Medical Laboratory Science" },
+    { value: "medical-radiography", label: "Medical Radiography" },
+    { value: "pathology", label: "Pathology" },
+  ],
+  clinical: [
+    { value: "medicine-surgery", label: "Medicine and Surgery" },
+    { value: "nursing", label: "Nursing" },
+    { value: "chemical-pathology", label: "Chemical Pathology And Immunology" },
+    { value: "heamatology", label: "Heamatology & Blood Transfusion" },
+    {
+      value: "microbiology-parasitology",
+      label: "Medical Microbiology and Parasitology",
+    },
+    {
+      value: "pharmacology-therapeutics",
+      label: "Pharmacology & Therapeutics",
+    },
+    { value: "physiotherapy", label: "Physiotherapy" },
+    { value: "medical-lab", label: "Medical Laboratory Science" },
+    { value: "medical-radiography", label: "Medical Radiography" },
+    { value: "pathology", label: "Pathology" },
+  ],
+  agriculture: [
+    {
+      value: "agricultural-economics",
+      label: "Agricultural Economics and Farm Management",
+    },
+    { value: "crop-protection", label: "Crop Protection" },
+    { value: "aquaculture", label: "Aquaculture & Fisheries" },
+    { value: "animal-production", label: "Animal Production" },
+    { value: "agronomy", label: "Agronomy" },
+    { value: "forestry", label: "Forestry Resources Management" },
+    { value: "home-economics", label: "Home Economics & Food Science" },
+    {
+      value: "agricultural-extension",
+      label: "Agricultural Extension & Community Development",
+    },
+  ],
+  arts: [
+    { value: "arabic", label: "Arabic" },
+    { value: "english", label: "English" },
+    { value: "french", label: "French" },
+    { value: "history", label: "History & International Studies" },
+    { value: "linguistics", label: "Linguistics & Nigerian Languages" },
+    { value: "religion", label: "Religion" },
+    { value: "performing-arts", label: "Performing Arts" },
+  ],
+  communication: [
+    { value: "computer-science", label: "Computer Science" },
+    { value: "information-tech", label: "Information Technology" },
+    { value: "library-science", label: "Library & Information Science" },
+    { value: "mass-communication", label: "Mass Communication" },
+    { value: "telecom-science", label: "Telecommunication Science" },
+  ],
+  education: [
+    { value: "adult-primary-edu", label: "Adult & Primary Education" },
+    { value: "arts-education", label: "Arts Education" },
+    {
+      value: "guidance-counseling",
+      label: "Educational Guidance and Counselling",
+    },
+    { value: "educational-mgmt", label: "Educational Management" },
+    { value: "educational-tech", label: "Educational Technology" },
+    {
+      value: "health-promotion",
+      label: "Health Promotion and Environmental Health Education",
+    },
+    { value: "human-kinetics", label: "Human Kinetics Education" },
+    { value: "science-education", label: "Science Education" },
+    { value: "social-science-edu", label: "Social Sciences Education" },
+  ],
+  engineering: [
+    {
+      value: "agricultural-eng",
+      label: "Agriculture & Biosystems Engineering",
+    },
+    { value: "biomedical-eng", label: "Biomedical Engineering" },
+    { value: "chemical-eng", label: "Chemical Engineering" },
+    { value: "civil-eng", label: "Civil Engineering" },
+    { value: "computer-eng", label: "Computer Engineering" },
+    { value: "electrical-eng", label: "Electrical & Electronics Engineering" },
+    { value: "food-eng", label: "Food & Bioprocess Engineering" },
+    { value: "materials-eng", label: "Materials & Metallurgical Engineering" },
+    { value: "mechanical-eng", label: "Mechanical Engineering" },
+    {
+      value: "water-resources-eng",
+      label: "Water Resources & Environmental Engineering",
+    },
+  ],
+  law: [
+    { value: "business-law", label: "Business Law" },
+    { value: "islamic-law", label: "Islamic Law" },
+    { value: "jurisprudence", label: "Jurisprudence and International Law" },
+    { value: "private-property", label: "Private and Property" },
+    { value: "public-law", label: "Public Law" },
+  ],
+  "life-sciences": [
+    { value: "biochemistry", label: "Biochemistry" },
+    { value: "microbiology", label: "Microbiology" },
+    { value: "optometry", label: "Optometry and Vision Science" },
+    { value: "plant-biology", label: "Plant Biology" },
+    { value: "zoology", label: "Zoology" },
+  ],
+  management: [
+    { value: "accounting", label: "Accounting" },
+    { value: "business-admin", label: "Business Administration" },
+    { value: "finance", label: "Finance" },
+    {
+      value: "industrial-relations",
+      label: "Industrial Relation and Personnel",
+    },
+    { value: "marketing", label: "Marketing" },
+    { value: "public-admin", label: "Public Administration" },
+  ],
+  pharmaceutical: [
+    {
+      value: "clinical-pharmacy",
+      label: "Clinical Pharmacy & Pharmacy Practice",
+    },
+    {
+      value: "medicinal-chemistry",
+      label: "Pharmaceutical & Medicinal Chemistry",
+    },
+    {
+      value: "pharmaceutical-microbiology",
+      label: "Pharmaceutical Microbiology & Biotechnology",
+    },
+    { value: "pharmaceutics", label: "Pharmaceutics & Industrial Pharmacy" },
+    { value: "pharmacognosy", label: "Pharmacognosy & Drug Development" },
+    { value: "pharmacology-toxicology", label: "Pharmacology & Toxicology" },
+  ],
+  "physical-sciences": [
+    { value: "chemistry", label: "Chemistry" },
+    { value: "geology", label: "Geology & Mineral Science" },
+    { value: "industrial-chemistry", label: "Industrial Chemistry" },
+    { value: "mathematics", label: "Mathematics" },
+    { value: "physics", label: "Physics" },
+    { value: "statistics", label: "Statistics" },
+    { value: "geophysics", label: "Geophysics" },
+  ],
+  "social-sciences": [
+    { value: "criminology", label: "Criminology & Security Studies" },
+    { value: "economics", label: "Economics" },
+    { value: "geography", label: "Geography & Environmental Management" },
+    { value: "political-science", label: "Political Science" },
+    { value: "psychology", label: "Psychology" },
+    { value: "social-work", label: "Social Work" },
+    { value: "sociology", label: "Sociology" },
+  ],
+  veterinary: [
+    { value: "vet-anatomy", label: "Veterinary Anatomy" },
+    { value: "vet-medicine", label: "Veterinary Medicine" },
+    { value: "vet-microbiology", label: "Veterinary Microbiology" },
+    {
+      value: "vet-parasitology",
+      label: "Veterinary Parasitology & Entomology",
+    },
+    {
+      value: "vet-pharmacology",
+      label: "Veterinary Pharmacology & Toxicology",
+    },
+    { value: "vet-physiology", label: "Veterinary Physiology & Biochemistry" },
+    {
+      value: "vet-public-health",
+      label: "Veterinary Public Health & Preventive Medicine",
+    },
+    { value: "vet-surgery", label: "Veterinary Surgery & Radiology" },
+    { value: "theriogenology", label: "Theriogenology & Production" },
+    { value: "vet-pathology", label: "Veterinary Pathology" },
+  ],
+};
+
+export const LEVELS = [
+  { value: "100", label: "100 Level" },
+  { value: "200", label: "200 Level" },
+  { value: "300", label: "300 Level" },
+  { value: "400", label: "400 Level" },
+  { value: "500", label: "500 Level" },
+  { value: "600", label: "600 Level" },
+];
