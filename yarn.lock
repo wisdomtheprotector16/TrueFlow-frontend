@@ -8150,6 +8150,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"gsap@npm:^3.13.0":
+  version: 3.13.0
+  resolution: "gsap@npm:3.13.0"
+  checksum: 10c0/a42dd2e02467a4abe96409aaf6cd0e5d697c72e05ec13c18c2271330493983aa63cc717c9dd0740fda2f884d0f56c7b98fc18b13500f0c1da94864985840da7c
+  languageName: node
+  linkType: hard
+
 "har-schema@npm:^2.0.0":
   version: 2.0.0
   resolution: "har-schema@npm:2.0.0"
@@ -9140,6 +9147,7 @@ __metadata:
     eslint-config-next: "npm:15.2.2"
     firebase: "npm:^11.6.0"
     framer-motion: "npm:^12.23.6"
+    gsap: "npm:^3.13.0"
     html2canvas: "npm:^1.4.1"
     lucide-react: "npm:^0.479.0"
     marked: "npm:^15.0.8"

@@ -1,16 +1,25 @@
-"use client"
+"use client";
 
-import { useEffect } from "react"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
-import { User, GraduationCap, Calendar, Shield, CheckCircle, XCircle, LogOut } from "lucide-react"
-import { useAuth } from "@/context/AuthContext"
-import { useRouter } from "next/navigation"
+import { useEffect } from "react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import {
+  User,
+  GraduationCap,
+  Calendar,
+  Shield,
+  CheckCircle,
+  XCircle,
+  LogOut,
+} from "lucide-react";
+import { useAuth } from "@/context/AuthContext";
+import { useRouter } from "next/navigation";
+import Header, { HeaderDark } from "@/components/Header";
 
 export default function Dashboard() {
-  const { user, loading, logout } = useAuth()
-  const router = useRouter()
+  const { user, loading, logout } = useAuth();
+  const router = useRouter();
 
   useEffect(() => {
     // Log missing properties to console
@@ -31,15 +40,19 @@ export default function Dashboard() {
         "isActive",
         "createdAt",
         "updatedAt",
-      ]
+      ];
 
       expectedProperties.forEach((prop) => {
-        if (!user.hasOwnProperty(prop) || user[prop] === undefined || user[prop] === null) {
-          console.warn(`Missing or null property: ${prop}`)
+        if (
+          !user.hasOwnProperty(prop) ||
+          user[prop] === undefined ||
+          user[prop] === null
+        ) {
+          console.warn(`Missing or null property: ${prop}`);
         }
-      })
+      });
     }
-  }, [user])
+  }, [user]);
 
   // Redirect if not authenticated
   // useEffect(() => {
@@ -56,61 +69,50 @@ export default function Dashboard() {
           <span className="text-slate-600">Loading dashboard...</span>
         </div>
       </div>
-    )
+    );
   }
 
   if (!user) {
-    return null // Will redirect
+    return null; // Will redirect
   }
 
   const formatDate = (dateString) => {
-    if (!dateString) return "Not available"
+    if (!dateString) return "Not available";
     try {
       return new Date(dateString).toLocaleDateString("en-US", {
         year: "numeric",
         month: "long",
         day: "numeric",
-      })
+      });
     } catch (error) {
-      console.warn("Invalid date format:", dateString)
-      return "Invalid date"
+      console.warn("Invalid date format:", dateString);
+      return "Invalid date";
     }
-  }
+  };
 
   const getStatusColor = (status) => {
-    if (status === true || status === "true") return "bg-green-100 text-green-800"
-    if (status === false || status === "false") return "bg-red-100 text-red-800"
-    return "bg-gray-100 text-gray-800"
-  }
+    if (status === true || status === "true")
+      return "bg-green-100 text-green-800";
+    if (status === false || status === "false")
+      return "bg-red-100 text-red-800";
+    return "bg-gray-100 text-gray-800";
+  };
 
   const getStatusIcon = (status) => {
-    if (status === true || status === "true") return <CheckCircle className="w-4 h-4" />
-    if (status === false || status === "false") return <XCircle className="w-4 h-4" />
-    return <Shield className="w-4 h-4" />
-  }
+    if (status === true || status === "true")
+      return <CheckCircle className="w-4 h-4" />;
+    if (status === false || status === "false")
+      return <XCircle className="w-4 h-4" />;
+    return <Shield className="w-4 h-4" />;
+  };
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100">
       {/* Header */}
-      <header className="bg-white border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-16">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 bg-slate-900 rounded-full flex items-center justify-center">
-                <User className="w-5 h-5 text-white" />
-              </div>
-              <div>
-                <h1 className="text-xl font-bold text-slate-900">Dashboard</h1>
-                <p className="text-sm text-slate-500">Welcome back, {user?.fullName?.split(" ")[0] || "User"}</p>
-              </div>
-            </div>
-            <Button onClick={logout} variant="outline" size="sm" className="flex items-center gap-2 bg-transparent">
-              <LogOut className="w-4 h-4" />
-              Logout
-            </Button>
-          </div>
-        </div>
-      </header>
+   
+      {/* Fixed Header */}
+      {/* <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100"></div> */}
+      <HeaderDark />
 
       {/* Main Content */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
@@ -126,20 +128,36 @@ export default function Dashboard() {
             <CardContent className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="text-sm font-medium text-slate-600">Full Name</label>
-                  <p className="text-slate-900 font-medium">{user?.fullName || "Not provided"}</p>
+                  <label className="text-sm font-medium text-slate-600">
+                    Full Name
+                  </label>
+                  <p className="text-slate-900 font-medium">
+                    {user?.fullName || "Not provided"}
+                  </p>
                 </div>
                 <div>
-                  <label className="text-sm font-medium text-slate-600">User Code</label>
-                  <p className="text-slate-900 font-mono">{user?.userCode || "Not assigned"}</p>
+                  <label className="text-sm font-medium text-slate-600">
+                    User Code
+                  </label>
+                  <p className="text-slate-900 font-mono">
+                    {user?.userCode || "Not assigned"}
+                  </p>
                 </div>
                 <div>
-                  <label className="text-sm font-medium text-slate-600">Email</label>
-                  <p className="text-slate-900">{user?.email || "Not provided"}</p>
+                  <label className="text-sm font-medium text-slate-600">
+                    Email
+                  </label>
+                  <p className="text-slate-900">
+                    {user?.email || "Not provided"}
+                  </p>
                 </div>
                 <div>
-                  <label className="text-sm font-medium text-slate-600">User ID</label>
-                  <p className="text-slate-900 font-mono text-sm">{user?.id || user?.uid || "Not available"}</p>
+                  <label className="text-sm font-medium text-slate-600">
+                    User ID
+                  </label>
+                  <p className="text-slate-900 font-mono text-sm">
+                    {user?.id || user?.uid || "Not available"}
+                  </p>
                 </div>
               </div>
             </CardContent>
@@ -161,13 +179,13 @@ export default function Dashboard() {
                   {user?.profileComplete ? "Complete" : "Incomplete"}
                 </Badge>
               </div>
-              <div className="flex items-center justify-between">
+              {/* <div className="flex items-center justify-between">
                 <span className="text-sm text-slate-600">Email Verified</span>
                 <Badge className={getStatusColor(user?.emailVerified)}>
                   {getStatusIcon(user?.emailVerified)}
                   {user?.emailVerified ? "Verified" : "Unverified"}
                 </Badge>
-              </div>
+              </div> */}
               <div className="flex items-center justify-between">
                 <span className="text-sm text-slate-600">Account Active</span>
                 <Badge className={getStatusColor(user?.isActive)}>
@@ -195,20 +213,36 @@ export default function Dashboard() {
             </CardHeader>
             <CardContent className="space-y-3">
               <div>
-                <label className="text-sm font-medium text-slate-600">Department</label>
-                <p className="text-slate-900 capitalize">{user?.department || "Not specified"}</p>
+                <label className="text-sm font-medium text-slate-600">
+                  Department
+                </label>
+                <p className="text-slate-900 capitalize">
+                  {user?.department || "Not specified"}
+                </p>
               </div>
               <div>
-                <label className="text-sm font-medium text-slate-600">Faculty</label>
-                <p className="text-slate-900 capitalize">{user?.faculty?.replace("-", " ") || "Not specified"}</p>
+                <label className="text-sm font-medium text-slate-600">
+                  Faculty
+                </label>
+                <p className="text-slate-900 capitalize">
+                  {user?.faculty?.replace("-", " ") || "Not specified"}
+                </p>
               </div>
               <div>
-                <label className="text-sm font-medium text-slate-600">Level</label>
-                <p className="text-slate-900">{user?.level ? `${user.level} Level` : "Not specified"}</p>
+                <label className="text-sm font-medium text-slate-600">
+                  Level
+                </label>
+                <p className="text-slate-900">
+                  {user?.level ? `${user.level} Level` : "Not specified"}
+                </p>
               </div>
               <div>
-                <label className="text-sm font-medium text-slate-600">Institution</label>
-                <p className="text-slate-900 uppercase">{user?.educationalStatus || "Not specified"}</p>
+                <label className="text-sm font-medium text-slate-600">
+                  Institution
+                </label>
+                <p className="text-slate-900 uppercase">
+                  {user?.educationalStatus || "Not specified"}
+                </p>
               </div>
             </CardContent>
           </Card>
@@ -224,25 +258,39 @@ export default function Dashboard() {
             <CardContent className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="text-sm font-medium text-slate-600">Account Created</label>
-                  <p className="text-slate-900">{formatDate(user?.createdAt)}</p>
+                  <label className="text-sm font-medium text-slate-600">
+                    Account Created
+                  </label>
+                  <p className="text-slate-900">
+                    {formatDate(user?.createdAt)}
+                  </p>
                 </div>
                 <div>
-                  <label className="text-sm font-medium text-slate-600">Last Updated</label>
-                  <p className="text-slate-900">{formatDate(user?.updatedAt)}</p>
+                  <label className="text-sm font-medium text-slate-600">
+                    Last Updated
+                  </label>
+                  <p className="text-slate-900">
+                    {formatDate(user?.updatedAt)}
+                  </p>
                 </div>
               </div>
               {user?.tempPassword && (
                 <div className="bg-amber-50 border border-amber-200 rounded-lg p-4">
                   <div className="flex items-center gap-2 mb-2">
                     <Shield className="w-4 h-4 text-amber-600" />
-                    <span className="text-sm font-medium text-amber-800">Temporary Password</span>
+                    <span className="text-sm font-medium text-amber-800">
+                      Temporary Password
+                    </span>
                   </div>
                   <p className="text-sm text-amber-700">
                     Your temporary password is:{" "}
-                    <code className="bg-amber-100 px-2 py-1 rounded font-mono">{user.tempPassword}</code>
+                    <code className="bg-amber-100 px-2 py-1 rounded font-mono">
+                      {user.tempPassword}
+                    </code>
                   </p>
-                  <p className="text-xs text-amber-600 mt-1">Please change this password as soon as possible.</p>
+                  <p className="text-xs text-amber-600 mt-1">
+                    Please change this password as soon as possible.
+                  </p>
                 </div>
               )}
             </CardContent>
@@ -250,5 +298,5 @@ export default function Dashboard() {
         </div>
       </main>
     </div>
-  )
+  );
 }

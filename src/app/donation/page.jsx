@@ -26,7 +26,7 @@ import PaystackPayment from "@/components/PaymentModal";
 import { useAuth } from "@/context/AuthContext";
 import Image from "next/image";
 import { Progress } from "@/components/ui/progress";
-import Header from "@/components/Header";
+import Header, { HeaderDark } from "@/components/Header";
 
 const DONATION_AMOUNTS = [
   { value: 1000, label: "₦1,000" },
@@ -408,15 +408,14 @@ export default function DonationPage({ className, ...domProps }) {
 
   return (
     <div className="relative">
-      <div className="fixed top-0 left-0 right-0 z-50 ">
-        <Header />
-      </div>
+      <div className="fixed top-0 left-0 right-0 z-50 ">{/* <Header /> */}</div>
       <div
-        className={cn("min-h-screen grid lg:grid-cols-2 mt-8", className)}
+        className={cn("min-h-screen grid lg:grid-cols-2 ", className)}
         {...domProps}
       >
         {/* Left side with illustration */}
         <div className="relative hidden lg:flex flex-col items-center justify-center p-8 bg-[#a3891570] text-white">
+          <HeaderDark />
           <div className="max-w-md mx-auto text-center space-y-6">
             <Image
               src="/logo.png"
@@ -449,6 +448,10 @@ export default function DonationPage({ className, ...domProps }) {
 
         {/* Right side with form */}
         <div className="flex flex-col items-center justify-center p-4">
+         <div className="md:hidden">
+           <HeaderDark/>
+         </div>
+
           <div className="w-full max-w-sm space-y-8">
             <div className="text-center">
               <h1 className="text-2xl font-script mb-6">Make a Donation</h1>

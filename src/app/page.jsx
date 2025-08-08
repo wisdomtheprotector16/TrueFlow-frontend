@@ -1,49 +1,30 @@
 "use client";
-import { useState } from "react";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover";
-import {
-  Heart,
-  ArrowRight,
-  Mail,
-  Shield,
-  Users,
-  UserPlus,
-  X,
-  Download,
-  FileText,
-} from "lucide-react";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
-import Header from "@/components/Header";
 import { useAuth } from "@/context/AuthContext";
+import React, { useState } from "react";
+import { useRouter } from "next/navigation";
+import Header, { HeaderDark } from "@/components/Header";
+import Link from "next/link"
 
-export default function DonationPage() {
+const MissionBrainWebsite = () => {
   const [email, setEmail] = useState("");
+  const router = useRouter();
   const [error, setError] = useState("");
   const [showMembershipPopover, setShowMembershipPopover] = useState(false);
   const { user, verifyUserEmail, loading } = useAuth();
-  const router = useRouter();
 
   const handleEmailSubmit = async (e) => {
     e.preventDefault();
     setError("");
     setShowMembershipPopover(false);
-
+    
     const result = await verifyUserEmail(email);
-
     if (!result.success) {
-      // Check if the error is specifically about user not being found
+      // Check if the error is specifically about user not being found (404 or similar)
       if (
         result.error?.toLowerCase().includes("not found") ||
         result.error?.toLowerCase().includes("does not exist") ||
-        result.error?.toLowerCase().includes("user not found")
+        result.error?.toLowerCase().includes("user not found") ||
+        result.error?.toLowerCase().includes("404")
       ) {
         setShowMembershipPopover(true);
       } else {
@@ -62,225 +43,294 @@ export default function DonationPage() {
     setShowMembershipPopover(false);
   };
 
+  const handleDownloadCertificate = () => {
+    console.log("Download certificate clicked");
+    user ? router.push(`/certificate`) : router.push(`/certificate-newbie`);
+  };
+
+  const handleCertificateHelp = () => {
+    router.push(`/certificate-newbie`);
+  };
+
+  const handleDonation = () => {
+    console.log("Make donation clicked");
+    router.push(`/donation`);
+  };
+
+  const handleJoinMember = (e) => {
+    e.preventDefault();
+    console.log("Join as member clicked");
+    router.push(`/member-form`);
+  };
+
   return (
-    <div className="min-h-screen flex flex-col bg-gradient-to-br from-slate-50 to-slate-100">
-      {/* Fixed Header */}
-      <Header />
-
-      {/* Main Content */}
-      <main className="flex-1 flex items-center justify-center px-4 pt-20 pb-8">
-        <div className="w-full max-w-md space-y-8">
-          {/* Hero Section */}
-          <div className="text-center space-y-4">
-            <div className="inline-flex items-center gap-2 bg-slate-900 text-white px-4 py-2 rounded-full text-sm font-medium">
-              <Shield className="w-4 h-4" />
-              Secure Access
-            </div>
-            <h1 className="text-3xl md:text-4xl font-bold text-slate-900 leading-tight">
-              Access Your Account
-            </h1>
-            <p className="text-slate-600 text-lg">
-              Enter your email to continue to your dashboard or join our
-              community
+    <div className="bg-gray-100 min-h-screen lg:h-screen lg:overflow-hidden">
+      <div className="flex flex-col lg:flex-row min-h-screen lg:h-full">
+        {/* Left Side - Brand Section */}
+        <div className="w-full lg:w-1/2 bg-blue-900 p-6 lg:p-16 flex flex-col justify-between text-white relative overflow-hidden lg:h-full">
+          <Header />
+          
+          {/* Main Content */}
+          <main className="z-10 mt-8 lg:mt-0">
+            <h2 className="text-3xl lg:text-6xl font-extrabold leading-tight">
+              Unlock the <span className="text-amber-400">Future</span> of
+              Neuroscience.
+            </h2>
+            <p className="mt-4 lg:mt-6 text-base lg:text-lg text-amber-100 max-w-md">
+              Join a vibrant community dedicated to advancing brain research and
+              innovation across Africa. Access resources, connect with peers,
+              and make a difference.
             </p>
-          </div>
+          </main>
+          
+          {/* Footer */}
+          <footer className="z-10 mt-8 lg:mt-0">
+            <p className="text-sm text-amber-200">
+              © {new Date().getFullYear()} Mission:BRAIN. All rights reserved.
+            </p>
+          </footer>
+        </div>
 
-          {/* Download CV Section */}
-          <Link href={user ? "/certificate" : "/certificate2"}>
-            {/* Link content */}
-            {/* </Link> */}
-            <Card className="border-0 shadow-xl bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-700 hover:to-emerald-600 transition-all duration-300 hover:scale-[1.02]">
-              <CardContent className="p-0">
-                <Button
-                  // onClick={handleDownloadCV}
-                  className="w-full h-16 bg-transparent hover:bg-white/10 text-white text-lg font-semibold rounded-xl border-0 shadow-none"
-                  size="lg"
+        {/* Right Side - Form Section */}
+        <div className="w-full lg:w-1/2 bg-white flex items-start justify-center min-h-screen lg:h-full lg:overflow-y-auto">
+          <div className="w-full p-6 lg:p-16 py-6 lg:py-12">
+            {/* Secure Access Button */}
+            <button className="w-full flex items-center justify-center space-x-2 border border-gray-300 rounded-lg py-3 px-4 mb-8 text-gray-700 font-semibold hover:bg-gray-50 transition-colors">
+              <svg
+                className="w-5 h-5 text-gray-500"
+                fill="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z" />
+              </svg>
+              <span>Secure Access</span>
+            </button>
+
+            {/* Title */}
+            <h2 className="text-3xl font-bold text-gray-900">
+              Access Your Account
+            </h2>
+            <p className="mt-2 text-gray-600">
+              Enter your email to continue to your dashboard or join our
+              community.
+            </p>
+
+            {/* Action Buttons */}
+            <div className="space-y-4 my-8">
+              <button
+                onClick={handleDownloadCertificate}
+                className="w-full flex items-center justify-between bg-gray-50 border border-gray-200 rounded-lg p-4 text-left text-gray-700 hover:bg-gray-100 transition-colors"
+              >
+                <div className="flex items-center space-x-3">
+                  <svg
+                    className="w-6 h-6 text-blue-900"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z" />
+                  </svg>
+                  <span className="font-medium">Download Certificate</span>
+                </div>
+                <svg
+                  className="w-5 h-5 text-gray-400"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
                 >
-                  <div className="flex items-center justify-between w-full">
-                    <div className="flex items-center gap-4">
-                      <div className="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center">
-                        <FileText className="w-6 h-6" />
-                      </div>
-                      <div className="text-left">
-                        <div className="text-lg font-bold">
-                          Download Certificate
-                        </div>
-                        <div className="text-sm opacity-90">
-                          Get my curriculum vitae
-                        </div>
-                      </div>
-                    </div>
-                    <Download className="w-6 h-6" />
-                  </div>
-                </Button>
-              </CardContent>
-            </Card>
-          </Link>
+                  <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z" />
+                </svg>
+              </button>
 
-          {/* Email Form */}
-          <Card className="border-0 shadow-xl bg-white">
-            <CardHeader className="pb-4">
-              <CardTitle className="text-xl font-semibold text-slate-900 flex items-center gap-2">
-                <Mail className="w-5 h-5" />
+              <button
+                onClick={handleCertificateHelp}
+                className="w-full flex items-center justify-between bg-gray-50 border border-gray-200 rounded-lg p-4 text-left text-gray-700 hover:bg-gray-100 transition-colors"
+              >
+                <div className="flex items-center space-x-3">
+                  <svg
+                    className="w-6 h-6 text-blue-900"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z" />
+                  </svg>
+                  <span className="font-medium">
+                    Get certificate without membership
+                  </span>
+                </div>
+                <svg
+                  className="w-5 h-5 text-gray-400"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z" />
+                </svg>
+              </button>
+            </div>
+
+            {/* Email Form */}
+            <div className="bg-gray-50 border border-gray-200 p-6 rounded-xl">
+              <label
+                className="block text-sm font-medium text-gray-700 mb-2"
+                htmlFor="email"
+              >
                 Email Verification
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <form onSubmit={handleEmailSubmit} className="space-y-4">
-                <div className="space-y-2">
-                  <Input
+              </label>
+              <div>
+                <div className="relative">
+                  <input
+                    className="w-full p-4 pl-12 border border-gray-300 rounded-lg focus:ring-blue-900 focus:border-blue-900 focus:outline-none"
+                    id="email"
+                    name="email"
+                    placeholder="you@example.com"
                     type="email"
-                    placeholder="Enter your email address"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="h-12 text-base border-slate-200 focus:border-slate-900 focus:ring-slate-900"
-                    disabled={loading}
                   />
-                  {error && <p className="text-sm text-red-600">{error}</p>}
+                  <svg
+                    className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+                  </svg>
                 </div>
-
-                <Popover
-                  open={showMembershipPopover}
-                  onOpenChange={setShowMembershipPopover}
-                >
-                  <PopoverTrigger asChild>
-                    <Button
-                      type="submit"
-                      className="w-full h-12 bg-slate-900 hover:bg-slate-800 text-white font-semibold text-base transition-all duration-200"
-                      disabled={loading}
-                    >
-                      {loading ? (
-                        <div className="flex items-center gap-2">
-                          <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                          Verifying...
-                        </div>
-                      ) : (
-                        <div className="flex items-center justify-between w-full">
-                          <span>Continue</span>
-                          <ArrowRight className="w-5 h-5" />
-                        </div>
-                      )}
-                    </Button>
-                  </PopoverTrigger>
-                  <PopoverContent className="w-80 p-0" align="center">
-                    <div className="relative bg-white rounded-lg shadow-lg border">
-                      {/* Close button */}
-                      <button
-                        onClick={handleClosePopover}
-                        className="absolute top-3 right-3 text-slate-400 hover:text-slate-600 transition-colors"
-                      >
-                        <X className="w-4 h-4" />
-                      </button>
-
-                      {/* Content */}
-                      <div className="p-6">
-                        <div className="text-center space-y-4">
-                          {/* Icon */}
-                          <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mx-auto">
-                            <UserPlus className="w-6 h-6 text-blue-600" />
-                          </div>
-
-                          {/* Title and description */}
-                          <div className="space-y-2">
-                            <h3 className="text-lg font-semibold text-slate-900">
-                              Account Not Found
-                            </h3>
-                            <p className="text-sm text-slate-600">
-                              We couldn't find an account with{" "}
-                              <strong>{email}</strong>. Would you like to create
-                              a membership account?
-                            </p>
-                          </div>
-
-                          {/* Actions */}
-                          <div className="space-y-3 pt-2">
-                            <Button
-                              onClick={handleCreateMembership}
-                              className="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium"
-                            >
-                              <UserPlus className="w-4 h-4 mr-2" />
-                              Create Membership Account
-                            </Button>
-                            <Button
-                              onClick={handleClosePopover}
-                              variant="outline"
-                              className="w-full text-slate-600 border-slate-200 hover:bg-slate-50 bg-transparent"
-                            >
-                              Try Different Email
-                            </Button>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </PopoverContent>
-                </Popover>
-              </form>
-            </CardContent>
-          </Card>
-
-          {/* Divider */}
-          <div className="relative">
-            <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-slate-200" />
-            </div>
-            <div className="relative flex justify-center text-sm">
-              <span className="px-4 bg-slate-50 text-slate-500 font-medium">
-                Or make a direct donation
-              </span>
-            </div>
-          </div>
-
-          {/* Donation Button */}
-          <Card className="border-0 shadow-xl bg-gradient-to-r from-red-600 to-red-500 hover:from-red-700 hover:to-red-600 transition-all duration-300 hover:scale-[1.02]">
-            <Link href="/donation">
-              <CardContent className="p-0">
-                <Button
-                  className="w-full h-16 bg-transparent hover:bg-white/10 text-white text-lg font-semibold rounded-xl border-0 shadow-none"
-                  size="lg"
-                >
-                  <div className="flex items-center justify-between w-full">
-                    <div className="flex items-center gap-4">
-                      <div className="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center">
-                        <Heart className="w-6 h-6" />
-                      </div>
-                      <div className="text-left">
-                        <div className="text-lg font-bold">Make a Donation</div>
-                        <div className="text-sm opacity-90">
-                          Support our mission directly
-                        </div>
-                      </div>
-                    </div>
-                    <ArrowRight className="w-6 h-6" />
+                
+                {/* Error message display */}
+                {error && (
+                  <div className="mt-2 text-sm text-red-600 bg-red-50 border border-red-200 rounded-md p-2">
+                    {error}
                   </div>
-                </Button>
-              </CardContent>
-            </Link>
-          </Card>
+                )}
+                
+                <button
+                  onClick={handleEmailSubmit}
+                  disabled={loading}
+                  className="w-full mt-4 bg-blue-900 text-white font-bold py-4 rounded-lg flex items-center justify-center space-x-2 hover:bg-blue-800 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  {loading ? (
+                    <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
+                  ) : (
+                    <>
+                      <span>Continue</span>
+                      <svg
+                        className="w-5 h-5"
+                        fill="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z" />
+                      </svg>
+                    </>
+                  )}
+                </button>
+              </div>
+            </div>
 
-          {/* Info Section */}
-          <div className="text-center space-y-2">
-            <p className="text-sm text-slate-500">
-              New to our platform?{" "}
+            {/* Donation Section */}
+            <div className="text-center my-6 text-gray-500 text-sm">
+              Or make a direct donation
+            </div>
+            <button
+              onClick={handleDonation}
+              className="w-full bg-amber-400 text-blue-900 font-bold py-4 rounded-lg flex items-center justify-center space-x-3 hover:bg-amber-300 transition-colors"
+            >
+              <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+              </svg>
+              <span>Make a Donation</span>
+              <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z" />
+              </svg>
+            </button>
+
+            {/* Footer Links */}
+            <p className="text-center mt-8 text-sm text-gray-600">
+              New to our platform?
               <Link
                 href="/member-form"
-                className="text-slate-900 font-medium hover:underline"
+                onClick={handleJoinMember}
+                className="font-bold text-blue-900 hover:underline ml-1"
               >
                 Join as a member
               </Link>
             </p>
-            <div className="flex items-center justify-center gap-4 text-xs text-slate-400">
-              <div className="flex items-center gap-1">
-                <Shield className="w-3 h-3" />
-                Secure
+            <div className="flex items-center justify-center space-x-4 mt-2 text-xs text-gray-400">
+              <span className="flex items-center space-x-1">
+                <svg
+                  className="w-3 h-3"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z" />
+                </svg>
+                <span>Secure</span>
+              </span>
+              <span className="flex items-center space-x-1">
+                <svg
+                  className="w-3 h-3"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z" />
+                </svg>
+                <span>Trusted</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Membership Popover/Modal */}
+      {showMembershipPopover && (
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+          <div className="bg-white rounded-xl shadow-xl max-w-md w-full mx-4 p-6 relative animate-in fade-in zoom-in duration-200">
+            {/* Close button */}
+            <button
+              onClick={handleClosePopover}
+              className="absolute top-4 right-4 text-gray-400 hover:text-gray-600 transition-colors"
+            >
+              <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+              </svg>
+            </button>
+
+            {/* Icon */}
+            <div className="flex justify-center mb-4">
+              <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center">
+                <svg className="w-8 h-8 text-blue-900" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
+                </svg>
               </div>
-              <div className="flex items-center gap-1">
-                <Users className="w-3 h-3" />
-                Trusted
+            </div>
+
+            {/* Content */}
+            <div className="text-center">
+              <h3 className="text-xl font-bold text-gray-900 mb-2">
+                Account Not Found
+              </h3>
+              <p className="text-gray-600 mb-6">
+                We couldn't find an account with that email address. Would you like to create a new membership account?
+              </p>
+
+              {/* Action buttons */}
+              <div className="flex flex-col sm:flex-row gap-3">
+                <button
+                  onClick={handleClosePopover}
+                  className="flex-1 px-4 py-3 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors font-medium"
+                >
+                  Try Another Email
+                </button>
+                <button
+                  onClick={handleCreateMembership}
+                  className="flex-1 px-4 py-3 bg-blue-900 text-white rounded-lg hover:bg-blue-800 transition-colors font-medium"
+                >
+                  Create Account
+                </button>
               </div>
             </div>
           </div>
         </div>
-      </main>
+      )}
     </div>
   );
-}
+};
+
+export default MissionBrainWebsite;
